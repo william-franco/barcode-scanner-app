@@ -7,8 +7,6 @@ import 'package:barcode_scanner_app/src/features/permission/repositories/permiss
 
 class MockPermissionRepository extends Mock implements PermissionRepository {}
 
-
-
 void main() {
   group('PermissionViewModel Test', () {
     late MockPermissionRepository mockPermissionRepository;
@@ -58,7 +56,8 @@ void main() {
         // assert
         expect(emittedStates.length, equals(1));
         expect(emittedStates.first.isGranted, isTrue);
-        verify(() => mockPermissionRepository.checkAndRequestPermission()).called(1);
+        verify(() => mockPermissionRepository.checkAndRequestPermission())
+            .called(1);
       });
 
       test('should emit PermissionModel with isGranted false '
